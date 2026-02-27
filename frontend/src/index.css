@@ -16,6 +16,17 @@ body {
   color: white;
 }
 
+.online::after {
+  background-color: #10b981;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  border: 1px solid black;
+  right: 0;
+  content: '';
+}
 /* dark mode looking scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

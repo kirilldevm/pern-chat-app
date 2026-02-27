@@ -16,6 +16,7 @@ interface ISocketContext {
 
 const SocketContext = createContext<ISocketContext | undefined>(undefined);
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useSocketContext = (): ISocketContext => {
   const context = useContext(SocketContext);
   if (context === undefined) {
@@ -26,10 +27,7 @@ export const useSocketContext = (): ISocketContext => {
   return context;
 };
 
-const socketURL =
-  import.meta.env.MODE === 'development'
-    ? import.meta.env.VITE_BACKEND_URL
-    : '/';
+const socketURL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:3000';
 
 const SocketContextProvider = ({ children }: { children: ReactNode }) => {
   const socketRef = useRef<Socket | null>(null);

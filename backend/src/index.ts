@@ -5,12 +5,11 @@ import express from 'express';
 import { handleErrors } from './middlewares/handle-errors.middleware.js';
 import authRoutes from './routes/auth.route.js';
 import messageRoutes from './routes/message.route.js';
+import { app, server } from './socket/socket.js';
 
 const PORT = process.env.PORT || 3000;
 
 dotenv.config();
-
-const app = express();
 
 app.use(
   cors({
@@ -31,6 +30,6 @@ app.get('/', (req, res) => {
 
 app.use(handleErrors);
 
-app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log('Server is running on port 3000');
 });

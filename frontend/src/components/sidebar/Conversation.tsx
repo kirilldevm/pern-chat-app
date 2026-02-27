@@ -12,7 +12,6 @@ const Conversation = ({
   const isSelected = selectedConversation?.id === conversation.id;
 
   const { onlineUsers } = useSocketContext();
-
   const isOnline = onlineUsers.includes(conversation.id);
 
   return (

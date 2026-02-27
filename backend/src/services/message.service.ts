@@ -1,5 +1,6 @@
 import { prisma } from '../configs/db.config.js';
 import type { Conversation, Message, User } from '../generated/prisma/index.js';
+import { getReceiverSocketId, io } from '../socket/socket.js';
 
 class MessageService {
   async sendMessage(
@@ -45,6 +46,10 @@ class MessageService {
     }
 
     // TODO: Socket.io
+    const receiverSocketId = getReceiverSocketId(receiverId);
+    if (receiverSocketId) {
+      io.to(receiverSocketId).emit('newMessage', message);
+    }
 
     return message;
   }
