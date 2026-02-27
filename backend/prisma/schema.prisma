@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  fullName  String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  gender    Gender @default(OTHER)
+  profilePic String? @map("profile_pic")
+
+  conversations Conversation[] @relation("UserConversations")
+  messages Message[] @relation("UserMessages")
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+
+  participants     User[]   @relation("UserConversations")
+  participantIds  String[] @map("participant_ids")
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  messages Message[]
+  messagesIds String[] @map("messages_ids")
+} 
+
+model Message {
+  id        String   @id @default(uuid())
+  content   String
+
+  senderId  String   @map("sender_id")
+  sender    User     @relation("UserMessages", fields: [senderId], references: [id])
+
+  conversationId String   @map("conversation_id")
+  conversation Conversation @relation(fields: [conversationId], references: [id])
+
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
