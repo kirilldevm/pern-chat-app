@@ -76,6 +76,9 @@ class MessageService {
     const conversations = await prisma.conversation.findMany({
       where: { participantIds: { has: userId } },
     });
+    if (!conversations) {
+      return [];
+    }
     return conversations as Conversation[];
   }
 
