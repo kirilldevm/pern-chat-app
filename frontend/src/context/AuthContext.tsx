@@ -41,12 +41,11 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     const fetchAuthUser = async () => {
       try {
         const res = await fetch('/api/auth/me', { credentials: 'include' });
-        console.log(res);
         const data = await res.json();
         if (!res.ok) {
           throw new Error(data.error);
         }
-        setAuthUser(data);
+        setAuthUser(data.user);
       } catch (error: unknown) {
         console.error(error);
         toast.error((error as Error | { message: string }).message);

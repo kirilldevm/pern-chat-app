@@ -12,10 +12,12 @@ const useGetMessages = () => {
 			setLoading(true);
 			setMessages([]);
 			try {
-				const res = await fetch(`/api/messages/${selectedConversation.id}`);
+				const res = await fetch(`/api/message/${selectedConversation.id}`, {
+					credentials: 'include',
+				});
 				const data = await res.json();
-				if (!res.ok) throw new Error(data.error || "An error occurred");
-				setMessages(data);
+				if (!res.ok) throw new Error(data.error || data.message || "An error occurred");
+				setMessages(data.data ?? []);
 			} catch (error: any) {
 				toast.error(error.message);
 			} finally {

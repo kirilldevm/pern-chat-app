@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import useConversation from '../zustand/useConversation';
 import toast from 'react-hot-toast';
-import { useAuthContext } from '../context/AuthContext';
+import useConversation from '../zustand/useConversation';
 
 const useSendMessage = () => {
   const [loading, setLoading] = useState(false);
@@ -10,17 +9,18 @@ const useSendMessage = () => {
     if (!selectedConversation) return;
     setLoading(true);
     try {
-      const res = await fetch(`/api/messages/send/${selectedConversation.id}`, {
+      const res = await fetch(`/api/message/send/${selectedConversation.id}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ message }),
+        credentials: 'include',
+        body: JSON.stringify({ content: message }),
       });
       const data = await res.json();
       if (data.error) throw new Error(data.error);
-
-      setMessages([...messages, data]);
+      const newMessage = data.data;
+      if (newMessage) setMessages([...messages, newMessage]);
     } catch (error: any) {
       toast.error(error.message);
     } finally {

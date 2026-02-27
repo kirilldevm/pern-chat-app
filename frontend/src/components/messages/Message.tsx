@@ -25,7 +25,7 @@ const Message = ({ message }: { message: MessageType }) => {
       <p
         className={`chat-bubble text-white ${bubbleBg} ${shakeClass} text-sm md:text-md`}
       >
-        {message.body}
+        {message.content}
       </p>
       <span className='chat-footer opacity-50 text-xs flex gap-1 items-center text-white'>
         {extractTime(message.createdAt)}
